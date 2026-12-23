@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fundo: #07090f;
+  --color-painel: #0e131e;
+  --color-painel2: #151b29;
+  --color-borda: #222b3e;
+  --color-texto: #eaf0fa;
+  --color-suave: #8d97ad;
+  --color-acento: #ff2e45;
+  --color-acento2: #ffb020;
+  --color-ok: #2fd27a;
+  --color-azul: #3aa8ff;
+  /* Tema Robin Bug */
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-fundo);
+  color: var(--color-texto);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  user-select: none;
+  overflow: hidden;
+}
+input, textarea, select { user-select: text; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #222b3e; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: #2f3a52; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 6px; font-weight: 600;
+  background: var(--color-painel2); border: 1px solid var(--color-borda); color: var(--color-texto);
+  transition: background .12s, border-color .12s, opacity .12s; cursor: pointer; white-space: nowrap;
+}
+.btn:hover { background: #1b2233; border-color: #2f3a52; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn-primario { background: var(--color-acento); border-color: var(--color-acento); color: white; }
+.btn-primario:hover { background: #ff4558; border-color: #ff4558; }
+.campo {
+  background: #0a0e16; border: 1px solid var(--color-borda); border-radius: 6px;
+  padding: 7px 10px; color: var(--color-texto); outline: none;
+}
+.campo:focus { border-color: var(--color-azul); }
+.rotulo { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-suave); font-weight: 600; }
+input[type="range"] { accent-color: var(--color-acento); }
+input[type="checkbox"] { accent-color: var(--color-acento); }
+input[type="color"] { width: 34px; height: 26px; border: 1px solid var(--color-borda); border-radius: 5px; background: none; padding: 1px; cursor: pointer; }
+
+.legenda-txt {
+  paint-order: stroke fill;
+  -webkit-text-stroke-linejoin: round;
+  line-height: 1.12;
+}
+
+/* ---------- Robin Bug — Canais ---------- */
+.brand{margin-top:40px;border-top:1px solid var(--color-borda);padding-block:20px 8px;max-width:620px;user-select:text}
+.brand-banner{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;max-width:100%;background:#05070c;border:1px solid var(--color-borda)}
+.brand-banner img{width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block}
+.brand-banner .cap{position:absolute;inset:auto 0 0 0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(3,5,10,.92));color:#f2f5fb}
+.brand-banner .cap b{font-family:var(--font-display);font-size:20px;display:block;line-height:1.15}
+.brand-banner .cap b em{font-style:normal;color:#ff4558}
+.brand-banner .cap span{font-size:13px;color:#9fb6d6}
+.socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.soc{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;border:1px solid var(--color-borda);border-radius:12px;background:var(--color-painel);text-decoration:none;color:var(--color-texto);font-size:12px;font-weight:600;min-width:0}
+.soc:hover{border-color:#2f3a52}
+.soc i{font-style:normal;font-family:var(--font-mono);font-size:9px;font-weight:700;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;flex:none;color:#fff}
+.soc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc-group{margin-top:12px}
+.brand .sig{margin-top:14px;text-align:center;font-size:12px;color:var(--color-suave)}
